@@ -83,15 +83,16 @@ footer button{transition:background-color .2s ease,transform .12s ease}
 .tt tbody tr:active{background:#d9a14a33}
 .tt .en{direction:ltr;text-align:left;color:#8a5a16}
 
-/* ---- quiet language button (added) ---- */
-.langb{display:block;margin:16px auto 8px;background:none;border:1px solid #d9a14a99;color:#8a5a16;font-size:12px;padding:6px 16px;border-radius:20px;opacity:.85}
-.langb:active{opacity:1}
+/* ---- language buttons (added) ---- */
+.langseg{display:flex;justify-content:center;gap:8px;margin:20px auto 10px}
+.langopt{background:#fffaf2;border:1px solid #d9a14a;color:#8a5a16;font-size:13px;padding:7px 18px;border-radius:20px;min-width:86px}
+.langopt.on{background:#d9a14a;border-color:#d9a14a;color:#3b1e0e;font-weight:700;box-shadow:0 2px 6px #d9a14a55}
 </style>
 <style>
-:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+:root{box-sizing:border-box;padding:var(--sat,env(safe-area-inset-top,0px)) 0 var(--sab,env(safe-area-inset-bottom,0px));color-scheme:light}
 body{margin:0;background:#f8ecdc;color:#3b1e0e;font:16px/1.7 Cairo,Tahoma,sans-serif}
 #app{max-width:430px;margin:auto;padding-bottom:90px}
-header{position:sticky;top:env(safe-area-inset-top,0);background:#3b1e0e;color:#fff;display:flex;align-items:center;padding:12px}
+header{position:sticky;top:var(--sat,env(safe-area-inset-top,0px));background:#3b1e0e;color:#fff;display:flex;align-items:center;padding:12px}
 h1{flex:1;margin:0;font-size:21px;text-align:center}button,input{font:inherit;color:#3b1e0e}button{cursor:pointer}
 .i{background:none;border:0;color:#fff;font-size:24px;width:44px;height:44px}
 main{padding:12px}img{max-width:100%;display:block}.w{width:100%;border-radius:16px}
@@ -100,7 +101,7 @@ main{padding:12px}img{max-width:100%;display:block}.w{width:100%;border-radius:1
 .g button{padding:14px}.g span{display:block;font-size:28px}
 .r{display:flex;align-items:center;gap:14px;width:100%;padding:8px 12px 8px 14px;margin-bottom:10px;text-align:right;min-height:60px}
 .r img{width:92px;height:92px;object-fit:cover;border-radius:10px}.r b{flex:1}
-footer{position:fixed;bottom:0;inset-inline:0;max-width:430px;margin:auto;background:#fffaf2;display:flex;padding-bottom:env(safe-area-inset-bottom,0)}
+footer{position:fixed;bottom:0;inset-inline:0;max-width:430px;margin:auto;background:#fffaf2;display:flex;padding-bottom:var(--sab,env(safe-area-inset-bottom,0px))}
 footer button{flex:1;background:none;border:0;padding:8px;font-size:13px}footer [aria-current=true]{background:#d9a14a55;font-weight:700}
 .gold{width:100%;background:#d9a14a;border:0;border-radius:24px;padding:10px;font-weight:700}
 input{width:100%;box-sizing:border-box;padding:10px;border-radius:14px;border:1px solid #8a5a16;background:#fff;margin-bottom:10px}
@@ -124,7 +125,7 @@ const terms=()=>Object.values(D).flat();
 const list=rows=>rows.forEach(r=>m.append(row(r[0],()=>go('term',r[0]))));
 function draw(){const[p,a]=st.at(-1);m.replaceChildren();back.style.visibility=p=='home'?'hidden':'visible';
 const T=UI[lang].t;t.textContent=p=='cat'?a:T[p];if(p=='cat')list(D[a]);if(p=='wood'){t.textContent='الأخشاب';m.append(el(WOOD))}
-if(p=='home'){m.append(el('<img class="w" alt="الترميم علم وفن يحافظ على التاريخ" src="'+I.hero+'">'));m.append(el('<h2>'+(UI[lang].sections)+'</h2>'));Object.keys(CAT).forEach(k=>m.append(row(k,()=>go('cat',k))));const g=el('<div class="g"></div>');[['art','📖','مقالات ومعلومات'],['vid','▶️','دروس وفيديوهات'],['mat','⚗️','مواد الترميم'],['tools','🛠️','أدوات الترميم'],['gal','🖼️','معرض الأعمال'],['dmg','🧱','جدول التلف'],['trm','📚','مصطلحات الترميم'],['about','ℹ️','عن التطبيق']].forEach(x=>{const b=el('<button><span>'+x[1]+'</span>'+(UI[lang].g[x[0]]||x[2])+'</button>');b.onclick=()=>go(x[0]);g.append(b)});m.append(g);m.append(el('<p style="text-align:center;font-size:13px">© 2026 الباشمرمم. جميع الحقوق محفوظة.</p>'));const lb=el('<button class="langb"></button>');lb.textContent=lang==='ar'?'حوّل التطبيق':'Switch app language';lb.onclick=function(){lang=lang==='ar'?'en':'ar';try{localStorage.lang=lang}catch(e){}draw()};m.append(lb);}
+if(p=='home'){m.append(el('<img class="w" alt="الترميم علم وفن يحافظ على التاريخ" src="'+I.hero+'">'));m.append(el('<h2>'+(UI[lang].sections)+'</h2>'));Object.keys(CAT).forEach(k=>m.append(row(k,()=>go('cat',k))));const g=el('<div class="g"></div>');[['art','📖','مقالات ومعلومات'],['vid','▶️','دروس وفيديوهات'],['mat','⚗️','مواد الترميم'],['tools','🛠️','أدوات الترميم'],['gal','🖼️','معرض الأعمال'],['dmg','🧱','جدول التلف'],['trm','📚','مصطلحات الترميم'],['about','ℹ️','عن التطبيق']].forEach(x=>{const b=el('<button><span>'+x[1]+'</span>'+(UI[lang].g[x[0]]||x[2])+'</button>');b.onclick=()=>go(x[0]);g.append(b)});m.append(g);m.append(el('<p style="text-align:center;font-size:13px">© 2026 الباشمرمم. جميع الحقوق محفوظة.</p>'));const seg=el('<div class="langseg"><button type="button" class="langopt" data-l="ar">عربي</button><button type="button" class="langopt" data-l="en">English</button></div>');[].forEach.call(seg.children,function(b){if(b.getAttribute('data-l')===lang)b.className='langopt on';b.onclick=function(){lang=b.getAttribute('data-l');try{localStorage.lang=lang}catch(e){}draw()}});m.append(seg);}
 if(p=='mat')MAT.forEach((x,i)=>m.append(row(x[0],()=>go('mlist',i),I['m'+i])));
 if(p=='mlist')MAT[a][1].forEach(n=>m.append(row(n,()=>{if(terms().some(r=>r[0]==n))go('term',n)})));
 if(p=='art')ART.forEach((x,i)=>m.append(row(x[0],()=>go('det',i),I['a'+i])));
