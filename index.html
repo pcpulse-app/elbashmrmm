@@ -117,6 +117,10 @@ html.dark .wd td,html.dark .wd th{border-color:#d9a14a88}
 html.dark .wc{background:#2b1c11}
 html.dark #sp{background:#1a1109}
 html.dark #t{color:#fdf3e2}
+
+/* ---- standalone about button (added) ---- */
+.aboutbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0 4px;padding:13px;border-radius:14px;border:1px solid #d9a14a;background:#fffaf2;color:#3b1e0e;font-weight:700;font-size:15px}
+html.dark .aboutbtn{background:#2b1c11;color:#f1e3cc}
 </style>
 <style>
 :root{box-sizing:border-box;padding:var(--sat,env(safe-area-inset-top,0px)) 0 var(--sab,env(safe-area-inset-bottom,0px));color-scheme:light}
@@ -155,7 +159,7 @@ const terms=()=>Object.values(D).flat();
 const list=rows=>rows.forEach(r=>m.append(row(r[0],()=>go('term',r[0]))));
 function draw(){const[p,a]=st.at(-1);m.replaceChildren();back.style.visibility=p=='home'?'hidden':'visible';
 const T=UI[lang].t;t.textContent=p=='cat'?a:T[p];if(p=='cat')list(D[a]);if(p=='wood'){t.textContent='الأخشاب';m.append(el(WOOD))}
-if(p=='home'){m.append(el('<img class="w" alt="الترميم علم وفن يحافظ على التاريخ" src="'+I.hero+'">'));m.append(el('<h2>'+(UI[lang].sections)+'</h2>'));Object.keys(CAT).forEach(k=>m.append(row(k,()=>go('cat',k))));const g=el('<div class="g"></div>');[['art','📖','مقالات ومعلومات'],['vid','▶️','دروس وفيديوهات'],['mat','⚗️','مواد الترميم'],['tools','🛠️','أدوات الترميم'],['gal','🖼️','معرض الأعمال'],['dmg','🧱','جدول التلف'],['trm','📚','مصطلحات الترميم'],['about','ℹ️','عن التطبيق']].forEach(x=>{const b=el('<button><span>'+x[1]+'</span>'+(UI[lang].g[x[0]]||x[2])+'</button>');b.onclick=()=>go(x[0]);g.append(b)});m.append(g);m.append(el('<p style="text-align:center;font-size:13px">© 2026 الباشمرمم. جميع الحقوق محفوظة.</p>'));m.append(el('<p style="text-align:center;font-size:11px;color:#8a5a16;opacity:.7;margin:-6px 0 0">v1.0.3</p>'))}
+if(p=='home'){m.append(el('<img class="w" alt="الترميم علم وفن يحافظ على التاريخ" src="'+I.hero+'">'));m.append(el('<h2>'+(UI[lang].sections)+'</h2>'));Object.keys(CAT).forEach(k=>m.append(row(k,()=>go('cat',k))));const g=el('<div class="g"></div>');[['art','📖','مقالات ومعلومات'],['vid','▶️','دروس وفيديوهات'],['mat','⚗️','مواد الترميم'],['tools','🛠️','أدوات الترميم'],['gal','🖼️','معرض الأعمال'],['dmg','🧱','جدول التلف'],['trm','📚','مصطلحات الترميم']].forEach(x=>{const b=el('<button><span>'+x[1]+'</span>'+(UI[lang].g[x[0]]||x[2])+'</button>');b.onclick=()=>go(x[0]);g.append(b)});m.append(g);m.append(el('<p style="text-align:center;font-size:13px">© 2026 الباشمرمم. جميع الحقوق محفوظة.</p>'));m.append(el('<p style="text-align:center;font-size:11px;color:#8a5a16;opacity:.7;margin:-6px 0 0">v1.0.4</p>'));const ab=el('<button class="aboutbtn"><span>\u2139\ufe0f</span><span></span></button>');ab.lastElementChild.textContent=UI[lang].t.about;ab.onclick=function(){go('about')};m.append(ab)}
 if(p=='mat')MAT.forEach((x,i)=>m.append(row(x[0],()=>go('mlist',i),I['m'+i])));
 if(p=='mlist')MAT[a][1].forEach(n=>m.append(row(n,()=>{if(terms().some(r=>r[0]==n))go('term',n)})));
 if(p=='art')ART.forEach((x,i)=>m.append(row(x[0],()=>go('det',i),I['a'+i])));
@@ -165,7 +169,7 @@ if(p=='tools')list(D['الأدوات']);if(p=='dmg')list(D['التلف']);if(p==
 if(p=='search'){const q=el('<input type="search" placeholder="ابحث في القاموس" aria-label="بحث">'),o=el('<div></div>');const f=()=>{o.replaceChildren(...terms().filter(r=>(r[0]+r[1]).toLowerCase().includes(q.value.toLowerCase())).map(r=>row(r[0],()=>go('term',r[0]))))};q.oninput=f;m.append(q,o);f()}
 if(p=='fav'){fav.forEach(n=>{const i=ART.findIndex(x=>x[0]==n);m.append(row(n,()=>i<0?go('term',n):go('det',i)))});if(!fav.length)m.append(el('<p>لسه مضفتش حاجة للمفضلة.</p>'))}
 if(p=='vid')m.append(el('<p>الدروس هتتضاف قريب.</p>'));if(p=='gal')m.append(el('<p>صور الأعمال هتتضاف قريب.</p>'));
-if(p=='about')m.append(el('<div><p>الباشمرمم: معاً للحفاظ على تراثنا.</p><h2>حقوق الملكية</h2><p>© 2026 الباشمرمم – كريم عبد الرحمن عبد الغني. جميع الحقوق محفوظة.</p><p>لا يجوز نسخ التطبيق أو محتواه الأصلي أو إعادة نشره بدون إذن كتابي. الصور والمواد المنقولة عن الغير حقوقها لأصحابها.</p><p dir="ltr" style="text-align:center;font-size:12px;line-height:2;color:#8a5a16;margin:20px 0 0">Designed by Mohamed Ibrahim<br>&copy; 2027 All rights reserved<br><span style="font-size:11px">v1.0.3</span></p></div>'));if(p=='me')m.append(el('<p>الحساب هيتضاف في نسخة جاية.</p>'));
+if(p=='about')m.append(el('<div><p>الباشمرمم: معاً للحفاظ على تراثنا.</p><h2>حقوق الملكية</h2><p>© 2026 الباشمرمم – كريم عبد الرحمن عبد الغني. جميع الحقوق محفوظة.</p><p>لا يجوز نسخ التطبيق أو محتواه الأصلي أو إعادة نشره بدون إذن كتابي. الصور والمواد المنقولة عن الغير حقوقها لأصحابها.</p><p dir="ltr" style="text-align:center;font-size:12px;line-height:2;color:#8a5a16;margin:20px 0 0">Designed by Mohamed Ibrahim<br>&copy; 2027 All rights reserved<br><span style="font-size:11px">v1.0.4</span></p></div>'));if(p=='me')m.append(el('<p>الحساب هيتضاف في نسخة جاية.</p>'));
 [...m.children].forEach(function(e,i){e.style.setProperty('--i',i)});m.querySelectorAll('.tt tbody tr').forEach(function(r,i){r.style.setProperty('--i',i)});m.classList.remove('in');void m.offsetWidth;m.classList.add('in');f.replaceChildren(...[['home','🏠 '+(UI[lang].tab.home)],['search','🔍 '+(UI[lang].tab.search)],['fav','⭐ '+(UI[lang].tab.fav)],['me','👤 '+(UI[lang].tab.me)]].map(x=>{const b=el('<button>'+x[1]+'</button>');b.setAttribute('aria-current',st[0][0]==x[0]);b.onclick=()=>tab(x[0]);return b}));scrollTo(0,0)}
 
 ;(function(){
@@ -177,7 +181,7 @@ if(p=='about')m.append(el('<div><p>الباشمرمم: معاً للحفاظ ع�
   var MOON='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
   var SUN='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>';
   function paint(){
-    lb.innerHTML='<span class="lg'+(lang==='ar'?' on':'')+'">\u0639</span><span class="lg'+(lang==='en'?' on':'')+'">EN</span>';
+    lb.textContent=(lang==='ar'?'\u0639':'EN');
     mb.innerHTML=dark?SUN:MOON;
     lb.setAttribute('aria-label','\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0644\u063a\u0629');
     mb.setAttribute('aria-label',dark?'\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0646\u0647\u0627\u0631\u064a':'\u0627\u0644\u0648\u0636\u0639 \u0627\u0644\u0644\u064a\u0644\u064a');
