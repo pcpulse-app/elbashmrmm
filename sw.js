@@ -1,7 +1,7 @@
 /* الباشمرمم - offline cache. Everything the app needs, including the embedded Cairo font. */
-var CACHE = 'bashmrmm-v1.0.5';
-var ASSETS = ['./', './index.html', './manifest.webmanifest?v=1.0.5',
-  './icon-180.png?v=1.0.5', './icon-192.png?v=1.0.5', './icon-512.png?v=1.0.5', './icon-maskable-512.png?v=1.0.5'];
+var CACHE = 'bashmrmm-v1.0.6';
+var ASSETS = ['./', './index.html', './manifest.webmanifest?v=1.0.6',
+  './icon-180.png?v=1.0.6', './icon-192.png?v=1.0.6', './icon-512.png?v=1.0.6', './icon-maskable-512.png?v=1.0.6'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {
