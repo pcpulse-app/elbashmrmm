@@ -1,5 +1,5 @@
 /* الباشمرمم - offline cache. Everything the app needs, including the embedded Cairo font. */
-var CACHE = 'bashmrmm-v1.0.0';
+var CACHE = 'bashmrmm-v1.0.1';
 var ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
